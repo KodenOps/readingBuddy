@@ -1,3 +1,5 @@
+'use client'
+
 import { Container } from '../components/Container'
 import { Monogram } from '../components/DashboardMock'
 import { Reveal } from '../components/Reveal'

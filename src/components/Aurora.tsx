@@ -1,3 +1,5 @@
+'use client'
+
 import { cx } from '../lib/cx'
 
 // Slow-moving colour fields behind the hero and the closing call to action.

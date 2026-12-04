@@ -1,3 +1,5 @@
+'use client'
+
 import { Container } from '../components/Container'
 import type { ReactElement } from 'react'
 import { Reveal } from '../components/Reveal'

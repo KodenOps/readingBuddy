@@ -1,3 +1,5 @@
+'use client'
+
 import { motion } from 'motion/react'
 import { MousePointer2 } from 'lucide-react'
 import type { ReactElement } from 'react'

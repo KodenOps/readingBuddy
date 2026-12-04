@@ -1,3 +1,5 @@
+'use client'
+
 import { AnimatePresence, motion } from 'motion/react'
 import { Plus } from 'lucide-react'
 import { useState } from 'react'

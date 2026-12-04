@@ -1,4 +1,6 @@
 node_modules
+.next
+out
 dist
 .wrangler
 .dev.vars
@@ -6,3 +8,4 @@ dist
 !.dev.vars.example
 .DS_Store
 *.log
+*.tsbuildinfo

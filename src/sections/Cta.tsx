@@ -1,3 +1,5 @@
+'use client'
+
 import { ArrowRight, Check } from 'lucide-react'
 import { useState, type FormEvent } from 'react'
 

@@ -1,3 +1,5 @@
+'use client'
+
 import { cx } from '../lib/cx'
 import { Reveal } from './Reveal'
 
