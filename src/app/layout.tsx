@@ -1,23 +1,31 @@
 import type { Metadata, Viewport } from 'next'
 import type { ReactNode } from 'react'
 
+import { Providers } from '../components/Providers'
+import { themeScript } from '../lib/theme-script'
+
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: 'Your Company',
-  description: 'The operating system for modern teams. Plan, build and ship from one calm workspace.',
+  title: 'readingBuddy — read together, show up daily',
+  description:
+    'A book club that runs on daily check-ins. Log your pages, keep your streak, and talk about the book with the people reading beside you.',
   icons: [{ rel: 'icon', type: 'image/svg+xml', url: '/favicon.svg' }],
 }
 
 export const viewport: Viewport = {
-  colorScheme: 'dark',
-  themeColor: '#0b0908',
+  colorScheme: 'light dark',
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#f2f6fd' },
+    { media: '(prefers-color-scheme: dark)', color: '#060b16' },
+  ],
 }
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         <link
@@ -25,7 +33,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           rel="stylesheet"
         />
       </head>
-      <body>{children}</body>
+      <body>
+        <Providers>{children}</Providers>
+      </body>
     </html>
   )
 }

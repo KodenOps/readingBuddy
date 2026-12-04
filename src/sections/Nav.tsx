@@ -6,12 +6,15 @@ import { useEffect, useState } from 'react'
 
 import { Button } from '../components/Button'
 import { Logo } from '../components/Logo'
+import { ThemeToggle } from '../components/ThemeToggle'
+import { useStore } from '../lib/store'
 import { nav } from '../content'
 import { cx } from '../lib/cx'
 
 export function Nav() {
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
+  const { ready, currentUser } = useStore()
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12)
@@ -35,7 +38,7 @@ export function Nav() {
         transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
         className={cx(
           'relative flex h-14 w-full max-w-[1120px] items-center justify-between rounded-control-lg px-3 pl-4 transition-[background-color,box-shadow] duration-300',
-          scrolled || open ? 'depth bg-bg/70 shadow-[0_10px_40px_-20px_rgb(0_0_0/0.8)] backdrop-blur-xl' : 'bg-transparent',
+          scrolled || open ? 'depth bg-bg/80 shadow-glow backdrop-blur-xl' : 'bg-transparent',
         )}
       >
         <Logo />
@@ -44,30 +47,34 @@ export function Nav() {
             <li key={link.label}>
               <a
                 href={link.href}
-                className="inline-flex h-9 items-center rounded-[12px] px-3 text-[14px] text-muted transition-colors hover:bg-white/[0.06] hover:text-fg"
+                className="inline-flex h-9 items-center rounded-[12px] px-3 text-[14px] text-muted transition-colors hover:bg-surface-2 hover:text-fg"
               >
                 {link.label}
               </a>
             </li>
           ))}
         </ul>
-        <div className="hidden items-center gap-2 md:flex">
-          <Button variant="ghost" href={nav.signIn.href} className="h-9 px-3 text-[14px]">
-            {nav.signIn.label}
+        <div className="hidden items-center gap-1.5 md:flex">
+          <ThemeToggle compact />
+          <Button variant="ghost" href={ready && currentUser ? '/app' : nav.signIn.href} className="h-9 px-3 text-[14px]">
+            {ready && currentUser ? 'Open app' : nav.signIn.label}
           </Button>
-          <Button href={nav.cta.href} className="h-9 rounded-[12px] px-4 text-[14px]">
-            {nav.cta.label}
+          <Button href={ready && currentUser ? '/app' : nav.cta.href} className="h-9 rounded-[12px] px-4 text-[14px]">
+            {ready && currentUser ? 'Check in' : nav.cta.label}
           </Button>
         </div>
-        <button
-          type="button"
-          aria-label={open ? 'Close menu' : 'Open menu'}
-          aria-expanded={open}
-          onClick={() => setOpen((v) => !v)}
-          className="grid size-9 place-items-center rounded-[12px] text-fg transition-colors hover:bg-white/[0.06] md:hidden"
-        >
-          {open ? <X className="size-5" /> : <Menu className="size-5" />}
-        </button>
+        <div className="flex items-center gap-1 md:hidden">
+          <ThemeToggle compact />
+          <button
+            type="button"
+            aria-label={open ? 'Close menu' : 'Open menu'}
+            aria-expanded={open}
+            onClick={() => setOpen((value) => !value)}
+            className="grid size-9 place-items-center rounded-[12px] text-fg transition-colors hover:bg-surface-2"
+          >
+            {open ? <X className="size-5" /> : <Menu className="size-5" />}
+          </button>
+        </div>
       </motion.nav>
 
       <AnimatePresence>
@@ -86,7 +93,7 @@ export function Nav() {
                   <a
                     href={link.href}
                     onClick={() => setOpen(false)}
-                    className="flex h-12 items-center rounded-control px-3 text-[16px] text-fg transition-colors hover:bg-white/[0.06]"
+                    className="flex h-12 items-center rounded-control px-3 text-[16px] text-fg transition-colors hover:bg-surface-2"
                   >
                     {link.label}
                   </a>
