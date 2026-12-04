@@ -9,10 +9,11 @@ its own component and all copy lives in one file.
 ## Run it
 
 ```sh
-bun install
-bun run dev        # http://localhost:3000
-bun run build      # production build
-bun run start      # serve the production build
+npm install
+npm run dev        # http://localhost:3000
+npm run build      # production build
+npm run start      # serve the production build
+npm test           # Node's built-in test runner (Node 24)
 ```
 
 ## Edit it

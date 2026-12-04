@@ -1,6 +1,7 @@
-import { expect, test } from 'bun:test'
+import assert from 'node:assert/strict'
+import { test } from 'node:test'
 
-import { POST as subscribe } from '../src/app/api/subscribe/route'
+import { POST as subscribe } from '../src/app/api/subscribe/route.ts'
 
 test('malformed public form input is rejected with JSON rather than a server error', async () => {
   for (const body of ['null', '[]', '{}', '{', '{"email": {}}']) {
@@ -11,9 +12,10 @@ test('malformed public form input is rejected with JSON rather than a server err
         body,
       }),
     )
-    expect(response.status).toBeGreaterThanOrEqual(400)
-    expect(response.status).toBeLessThan(500)
-    expect((await response.json()).error).toBeString()
+    assert.ok(response.status >= 400, `expected 4xx, got ${response.status}`)
+    assert.ok(response.status < 500, `expected 4xx, got ${response.status}`)
+    const json = (await response.json()) as { error?: unknown }
+    assert.equal(typeof json.error, 'string')
   }
 })
 
@@ -24,5 +26,5 @@ test('oversized requests are rejected before parsing', async () => {
       body: 'x'.repeat(20_000),
     }),
   )
-  expect(oversized.status).toBe(413)
+  assert.equal(oversized.status, 413)
 })
